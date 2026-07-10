@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Girişi | Lumière Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body class="panel-body">
+  <div class="auth-page">
+    <div class="auth-visual">
+      <img src="images/hero.jpg" alt="Lumière Salon Admin">
+      <div class="auth-visual-overlay">
+        <h2>Admin Paneli</h2>
+        <p>Randevuları, üyeleri ve salon operasyonlarını yönetin.</p>
+      </div>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <a href="index.html" class="logo">Lumière</a>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem;">Yönetici girişi</p>
+
+        <form class="auth-form" id="adminLoginForm" style="margin-top: 2rem;">
+          <div class="form-group">
+            <label for="adminEmail">E-posta</label>
+            <input type="email" id="adminEmail" value="admin@lumieresalon.com" required>
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Şifre</label>
+            <input type="password" id="adminPassword" placeholder="••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Admin Girişi</button>
+        </form>
+
+        <p class="auth-hint">
+          Demo: admin@lumieresalon.com / admin123<br>
+          <a href="index.html">← Ana sayfaya dön</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/auth.js"></script>
+  <script src="js/admin-login.js"></script>
+</body>
+</html>

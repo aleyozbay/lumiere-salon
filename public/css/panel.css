@@ -1,0 +1,927 @@
+/* Panel ortak stilleri — Admin & Üye */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  height: 100%;
+}
+
+.panel-body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100%;
+  margin: 0;
+  background: var(--color-bg);
+}
+
+.screen-hidden {
+  display: none !important;
+}
+
+.panel-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  align-items: stretch;
+}
+
+.panel-sidebar {
+  background: var(--color-text);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100%;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+
+.panel-sidebar .logo {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: white;
+  text-decoration: none;
+  margin-bottom: 2rem;
+}
+
+.panel-sidebar .logo span {
+  display: block;
+  font-size: 0.7rem;
+  font-family: var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-top: 0.25rem;
+}
+
+.panel-nav {
+  list-style: none;
+  flex: 1;
+}
+
+.panel-nav li {
+  margin-bottom: 0.25rem;
+}
+
+.panel-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.panel-nav a:hover,
+.panel-nav a.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.panel-user {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.85rem;
+}
+
+.panel-user strong {
+  display: block;
+  color: white;
+  margin-bottom: 0.25rem;
+  word-break: break-word;
+}
+
+.panel-user span {
+  display: block;
+  word-break: break-all;
+  opacity: 0.75;
+  line-height: 1.4;
+}
+
+.panel-main {
+  padding: 2rem;
+  overflow-x: hidden;
+  min-width: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.panel-header h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+/* Auth ekranı */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.auth-visual {
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(44, 36, 32, 0.7), rgba(139, 111, 92, 0.5));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 3rem;
+  color: white;
+}
+
+.auth-visual-overlay h2 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--color-surface);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-card .logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  background: var(--color-bg);
+  padding: 4px;
+  border-radius: 50px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 0.6rem;
+  border: none;
+  background: transparent;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.auth-tab.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.auth-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.auth-form label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+  color: var(--color-text-muted);
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.auth-form .btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.auth-hint {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.auth-hint a {
+  color: var(--color-primary);
+}
+
+/* Dashboard kartları */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card .stat-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.stat-card .stat-value {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  color: var(--color-primary-dark);
+}
+
+.stat-card .stat-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Panel içerik */
+.panel-section {
+  display: none;
+}
+
+.panel-section.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+  width: 100%;
+}
+
+.panel-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.panel-card-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.panel-card-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.panel-card-body {
+  padding: 1.5rem;
+}
+
+/* Randevu kartları (üye) */
+.appointment-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.appointment-card {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.25rem;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.appointment-card-img {
+  width: 100px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.appointment-card-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.appointment-card-info p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.appointment-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.btn-sm {
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+}
+
+.btn-danger {
+  background: #c45c5c;
+  color: white;
+  border-color: #c45c5c;
+}
+
+.btn-danger:hover {
+  background: #a84848;
+}
+
+.status-select {
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+
+/* Üye randevu formu */
+.member-booking {
+  width: 100%;
+  max-width: none;
+}
+
+.member-booking .service-select {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.member-booking .service-option {
+  margin: 0;
+}
+
+/* Tarih & Saat bölümü */
+.booking-datetime {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 1.25rem;
+}
+
+.booking-date-group,
+.booking-time-group {
+  margin-bottom: 0;
+}
+
+.panel-date-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.panel-date-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: white;
+}
+
+.time-slots-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 1rem;
+  min-height: 120px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-sizing: border-box;
+  width: 100%;
+  align-content: flex-start;
+}
+
+.time-slots-panel .hint {
+  width: 100%;
+  text-align: center;
+  padding: 1.5rem 0;
+  margin: 0;
+}
+
+.time-slots-panel .time-slot {
+  padding: 0.65rem 1.1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.time-slots-panel .time-slot:hover {
+  border-color: var(--color-primary-light);
+  background: rgba(139, 111, 92, 0.06);
+}
+
+.time-slots-panel .time-slot.selected {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.member-booking .form-group input,
+.member-booking .form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: var(--color-bg);
+}
+
+.member-booking .form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.empty-panel {
+  text-align: center;
+  padding: 3rem;
+  color: var(--color-text-muted);
+}
+
+.empty-panel img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+/* Admin hizmet yönetimi */
+.admin-services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-service-row {
+  display: grid;
+  grid-template-columns: 80px 1fr auto auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.25rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.admin-service-thumb {
+  width: 80px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.admin-service-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.admin-service-info p {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.admin-service-info .duration {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.admin-service-price {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 120px;
+}
+
+.admin-service-price label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.admin-service-price .price-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.admin-service-price .price-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.admin-service-price .price-display {
+  font-size: 0.8rem;
+  color: var(--color-primary-dark);
+  font-weight: 500;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 36, 32, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.modal-overlay[hidden] {
+  display: none !important;
+}
+
+.modal-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  line-height: 1;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-body .form-group {
+  margin-bottom: 1rem;
+}
+
+.modal-body label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+  color: var(--color-text-muted);
+}
+
+.modal-body input,
+.modal-body textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.modal-body input:focus,
+.modal-body textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+/* Üye profil & iletişim */
+.member-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.profile-card-full {
+  width: 100%;
+  max-width: none;
+}
+
+.profile-body-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.profile-side {
+  text-align: center;
+  padding: 1rem;
+}
+
+.profile-avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--color-bg-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  margin: 0 auto 1rem;
+  border: 3px solid var(--color-border);
+}
+
+.profile-welcome {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-primary-dark);
+}
+
+.profile-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.profile-fields .form-group {
+  margin-bottom: 0;
+}
+
+.profile-fields .form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-muted);
+}
+
+.profile-fields .form-group input[disabled] {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+.contact-full-card {
+  width: 100%;
+}
+
+.member-contact-list {
+  list-style: none;
+}
+
+.member-contact-list li {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.member-contact-list li:last-child {
+  border-bottom: none;
+}
+
+.member-contact-list .contact-icon {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.member-contact-list strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.member-contact-list p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.member-contact-list a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.contact-full-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.contact-map-box {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.contact-map-box img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.contact-map-box p {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+}
+
+.panel-card-body .form-group input[disabled] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual {
+    min-height: 200px;
+  }
+
+  .panel-layout {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+  }
+
+  .panel-sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    z-index: 1000;
+    transition: left var(--transition);
+  }
+
+  .panel-sidebar.open {
+    left: 0;
+  }
+
+  .panel-mobile-toggle {
+    display: block;
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .appointment-card {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-card-img {
+    width: 100%;
+    height: 140px;
+  }
+
+  .admin-service-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .admin-service-thumb {
+    width: 100%;
+    height: 140px;
+    margin: 0 auto;
+  }
+
+  .admin-service-price {
+    width: 100%;
+  }
+
+  .member-info-grid,
+  .contact-full-grid,
+  .booking-datetime,
+  .profile-body-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .member-booking .service-select {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-main {
+    padding: 1.25rem;
+    min-height: auto;
+  }
+
+  .panel-header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 901px) {
+  .panel-mobile-toggle {
+    display: none;
+  }
+}

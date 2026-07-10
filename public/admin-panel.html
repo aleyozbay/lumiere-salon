@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Paneli | Lumière Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body class="panel-body">
+  <div class="panel-layout">
+    <aside class="panel-sidebar" id="sidebar">
+      <a href="index.html" class="logo">Lumière<span>Admin Paneli</span></a>
+      <ul class="panel-nav">
+        <li><a href="#" class="nav-item active" data-section="dashboard">📊 Dashboard</a></li>
+        <li><a href="#" class="nav-item" data-section="appointments">📅 Randevular</a></li>
+        <li><a href="#" class="nav-item" data-section="members">👥 Üyeler</a></li>
+        <li><a href="#" class="nav-item" data-section="services">✂️ Hizmetler</a></li>
+      </ul>
+      <div class="panel-user">
+        <strong id="sidebarName">Admin</strong>
+        <span id="sidebarEmail">—</span>
+        <button class="btn btn-outline btn-sm" id="logoutBtn" style="margin-top: 1rem; width: 100%; color: white; border-color: rgba(255,255,255,0.3);">Çıkış Yap</button>
+      </div>
+    </aside>
+
+    <main class="panel-main">
+      <div class="panel-header">
+        <h1 id="pageTitle">Dashboard</h1>
+        <a href="index.html" class="btn btn-outline btn-sm">Ana Site</a>
+      </div>
+
+      <section class="panel-section active" id="sec-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Toplam Randevu</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-value" id="statPending">0</div>
+            <div class="stat-label">Bekleyen</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-value" id="statConfirmed">0</div>
+            <div class="stat-label">Onaylanan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-value" id="statMembers">0</div>
+            <div class="stat-label">Kayıtlı Üye</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🗓️</div>
+            <div class="stat-value" id="statToday">0</div>
+            <div class="stat-label">Bugünkü Randevu</div>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-card-header"><h2>Son Randevular</h2></div>
+          <div class="panel-card-body">
+            <div class="appointments-table-wrapper">
+              <table class="appointments-table">
+                <thead>
+                  <tr><th>Müşteri</th><th>Hizmet</th><th>Tarih</th><th>Saat</th><th>Durum</th></tr>
+                </thead>
+                <tbody id="recentAppointments"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section" id="sec-appointments">
+        <div class="panel-card">
+          <div class="panel-card-header"><h2>Tüm Randevular</h2></div>
+          <div class="panel-card-body">
+            <div class="appointments-table-wrapper">
+              <table class="appointments-table">
+                <thead>
+                  <tr>
+                    <th>Müşteri</th>
+                    <th>Telefon</th>
+                    <th>Hizmet</th>
+                    <th>Tarih</th>
+                    <th>Saat</th>
+                    <th>Durum</th>
+                    <th>İşlem</th>
+                  </tr>
+                </thead>
+                <tbody id="allAppointments"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section" id="sec-members">
+        <div class="panel-card">
+          <div class="panel-card-header"><h2>Kayıtlı Üyeler</h2></div>
+          <div class="panel-card-body">
+            <div class="appointments-table-wrapper">
+              <table class="appointments-table">
+                <thead>
+                  <tr><th>Ad Soyad</th><th>E-posta</th><th>Telefon</th><th>Kayıt Tarihi</th></tr>
+                </thead>
+                <tbody id="membersList"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section" id="sec-services">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2>Hizmet Listesi</h2>
+            <button class="btn btn-primary btn-sm" id="addServiceBtn">+ Yeni Hizmet Ekle</button>
+          </div>
+          <div class="panel-card-body">
+            <div class="admin-services-list" id="adminServicesGrid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Yeni Hizmet Modal -->
+  <div class="modal-overlay" id="serviceModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="serviceModalTitle">Yeni Hizmet Ekle</h2>
+        <button type="button" class="modal-close" id="closeServiceModal">&times;</button>
+      </div>
+      <form id="serviceForm" class="modal-body">
+        <input type="hidden" id="serviceId">
+        <div class="form-group">
+          <label for="serviceName">Hizmet Adı *</label>
+          <input type="text" id="serviceName" required placeholder="Örn: Saç Kesimi">
+        </div>
+        <div class="form-group">
+          <label for="serviceDesc">Açıklama *</label>
+          <textarea id="serviceDesc" rows="2" required placeholder="Kısa açıklama"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="serviceDuration">Süre (dk) *</label>
+            <input type="number" id="serviceDuration" min="1" required placeholder="45">
+          </div>
+          <div class="form-group">
+            <label for="servicePrice">Fiyat (₺) *</label>
+            <input type="number" id="servicePrice" min="0" step="0.01" required placeholder="350">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="serviceIcon">İkon (emoji)</label>
+          <input type="text" id="serviceIcon" maxlength="4" placeholder="✂️">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelServiceBtn">İptal</button>
+          <button type="submit" class="btn btn-primary" id="saveServiceBtn">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <button class="panel-mobile-toggle" id="mobileToggle">☰</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

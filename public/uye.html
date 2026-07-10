@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Üye Girişi | Lumière Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body class="panel-body">
+  <div class="auth-page">
+    <div class="auth-visual">
+      <img src="images/salon-interior.jpg" alt="Lumière Salon">
+      <div class="auth-visual-overlay">
+        <h2>Lumière Salon</h2>
+        <p>Randevularınızı kolayca yönetin, online rezervasyon yapın.</p>
+      </div>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <a href="index.html" class="logo">Lumière</a>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem;">Üye paneline hoş geldiniz</p>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Giriş Yap</button>
+          <button class="auth-tab" data-tab="register">Kayıt Ol</button>
+        </div>
+
+        <form class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">E-posta</label>
+            <input type="email" id="loginEmail" placeholder="ornek@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Şifre</label>
+            <input type="password" id="loginPassword" placeholder="••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Giriş Yap</button>
+        </form>
+
+        <form class="auth-form" id="registerForm" hidden>
+          <div class="form-group">
+            <label for="regName">Ad Soyad</label>
+            <input type="text" id="regName" placeholder="Adınız Soyadınız" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">E-posta</label>
+            <input type="email" id="regEmail" placeholder="ornek@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Telefon</label>
+            <input type="tel" id="regPhone" placeholder="05XX XXX XX XX" required>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Şifre</label>
+            <input type="password" id="regPassword" placeholder="En az 6 karakter" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary">Kayıt Ol</button>
+        </form>
+
+        <p class="auth-hint"><a href="index.html">← Ana sayfaya dön</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/auth.js"></script>
+  <script src="js/member-login.js"></script>
+</body>
+</html>

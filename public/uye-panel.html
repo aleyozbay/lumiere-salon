@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Üye Paneli | Lumière Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body class="panel-body">
+  <div class="panel-layout">
+    <aside class="panel-sidebar" id="sidebar">
+      <a href="index.html" class="logo">Lumière<span>Üye Paneli</span></a>
+      <ul class="panel-nav">
+        <li><a href="#" class="nav-item active" data-section="dashboard">🏠 Ana Sayfa</a></li>
+        <li><a href="#" class="nav-item" data-section="appointments">📅 Randevularım</a></li>
+        <li><a href="#" class="nav-item" data-section="booking">✨ Yeni Randevu</a></li>
+        <li><a href="#" class="nav-item" data-section="profile">👤 Profilim</a></li>
+        <li><a href="#" class="nav-item" data-section="contact">📞 İletişim</a></li>
+      </ul>
+      <div class="panel-user">
+        <strong id="sidebarName">—</strong>
+        <span id="sidebarEmail">—</span>
+        <button class="btn btn-outline btn-sm" id="logoutBtn" style="margin-top: 1rem; width: 100%; color: white; border-color: rgba(255,255,255,0.3);">Çıkış Yap</button>
+      </div>
+    </aside>
+
+    <main class="panel-main">
+      <div class="panel-header">
+        <h1 id="pageTitle">Hoş Geldiniz</h1>
+        <a href="index.html" class="btn btn-outline btn-sm">Ana Site</a>
+      </div>
+
+      <section class="panel-section active" id="sec-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Toplam Randevu</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-value" id="statPending">0</div>
+            <div class="stat-label">Bekleyen</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-value" id="statConfirmed">0</div>
+            <div class="stat-label">Onaylanan</div>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-card-header"><h2>Yaklaşan Randevular</h2></div>
+          <div class="panel-card-body" id="upcomingList"></div>
+        </div>
+      </section>
+
+      <section class="panel-section" id="sec-appointments">
+        <div class="panel-card">
+          <div class="panel-card-header"><h2>Tüm Randevularım</h2></div>
+          <div class="panel-card-body">
+            <div class="appointment-cards" id="allAppointments"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section" id="sec-booking">
+        <div class="panel-card member-booking">
+          <div class="panel-card-header"><h2>Yeni Randevu Oluştur</h2></div>
+          <div class="panel-card-body">
+            <form id="memberBookingForm">
+              <div class="form-group">
+                <label>Hizmet Seçin</label>
+                <div class="service-select" id="memberServiceSelect"></div>
+              </div>
+              <div class="booking-datetime">
+                <div class="form-group booking-date-group">
+                  <label for="memberDate">Tarih Seçin</label>
+                  <input type="date" id="memberDate" class="panel-date-input" required>
+                </div>
+                <div class="form-group booking-time-group">
+                  <label for="memberTimeSlots">Müsait Saatler</label>
+                  <div class="time-slots-panel" id="memberTimeSlots">
+                    <p class="hint">Önce bir hizmet seçin</p>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="memberNotes">Not (isteğe bağlı)</label>
+                <textarea id="memberNotes" rows="3" placeholder="Özel istekleriniz..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Randevuyu Onayla</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section" id="sec-profile">
+        <div class="panel-card profile-card-full">
+          <div class="panel-card-header"><h2>Profil Bilgilerim</h2></div>
+          <div class="panel-card-body profile-body-grid">
+            <div class="profile-side">
+              <div class="profile-avatar-large">👤</div>
+              <p class="profile-welcome">Hoş geldiniz!</p>
+            </div>
+            <div class="profile-fields">
+              <div class="form-group">
+                <label>Ad Soyad</label>
+                <input type="text" id="profileName" disabled>
+              </div>
+              <div class="form-group">
+                <label>E-posta</label>
+                <input type="email" id="profileEmail" disabled>
+              </div>
+              <div class="form-group">
+                <label>Telefon</label>
+                <input type="tel" id="profilePhone" disabled>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section" id="sec-contact">
+        <div class="panel-card contact-full-card">
+          <div class="panel-card-header"><h2>İletişim & Konum</h2></div>
+          <div class="panel-card-body">
+            <div class="contact-full-grid">
+              <ul class="member-contact-list">
+                <li>
+                  <span class="contact-icon">📍</span>
+                  <div>
+                    <strong>Adres</strong>
+                    <p>Bağdat Caddesi No: 142, Kadıköy / İstanbul</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon">📞</span>
+                  <div>
+                    <strong>Telefon</strong>
+                    <p><a href="tel:02165550000">0216 555 00 00</a></p>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon">✉️</span>
+                  <div>
+                    <strong>E-posta</strong>
+                    <p><a href="mailto:info@lumieresalon.com">info@lumieresalon.com</a></p>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon">🕐</span>
+                  <div>
+                    <strong>Çalışma Saatleri</strong>
+                    <p>Pazartesi – Cumartesi: 09:00 – 19:00<br>Pazar: Kapalı</p>
+                  </div>
+                </li>
+              </ul>
+              <div class="contact-map-box">
+                <img src="images/contact.jpg" alt="Salon konum">
+                <p>Kadıköy, İstanbul</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button class="panel-mobile-toggle" id="mobileToggle">☰</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/member.js"></script>
+</body>
+</html>
